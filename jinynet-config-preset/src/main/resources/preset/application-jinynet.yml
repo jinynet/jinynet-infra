@@ -1,7 +1,7 @@
 # ============================================================================
 # Jinynet 通用配置模板
 # 供各业务模块通过 spring.config.import 引用：
-#   spring.config.import: classpath:common/application-jinynet.yml
+#   spring.config.import: classpath:preset/application-jinynet.yml
 # ============================================================================
 
 # ---------- Jackon 序列化 ----------
@@ -16,7 +16,7 @@ spring:
 # ---------- Jinynet Web 安全 ----------
 jinynet:
   cors:
-    enable: true
+    enable: false
     allowed-origins: "*"
     allowed-methods:
       - GET
@@ -24,8 +24,41 @@ jinynet:
       - PUT
       - DELETE
   xss:
-    enable: true
+    enable: false
   csrf:
     enable: false
+    validated-methods:
+      -  POST
+      -  PUT
+      -  DELETE
+      -  PATCH
+    header-name: "X-CSRF-TOKEN"
+    parameter-name: "_csrf"
+    session-attribute-name: "CSRF-TOKEN"
+    token-expiration-seconds: 1800
   security-headers:
-    enable: true
+    enable: false
+    csp:
+      enable: false
+  easy-captcha:
+    enable: false
+    validate: true
+    prefix: "img-captcha"
+    length: 4
+    timeout: 180
+    type: CHINESE_GIF
+    width: 130
+    height: 48
+  email-captcha:
+    enable: false
+    validate: true
+    length: 4
+    prefix: "email-captcha"
+    timeout: 300
+    interval: 60
+  slider-captcha:
+    enable: false
+    validate: true
+    prefix: "slider-captcha"
+    timeout: 180
+

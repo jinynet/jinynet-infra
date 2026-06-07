@@ -1,4 +1,12 @@
 <included>
+    <!--
+       在logback-spring.xml中引用 preset/logback-base.xml
+       示例：
+        <configuration>
+            <include resource="preset/logback-base.xml"/>
+        </configuration>
+    -->
+
     <!-- 引用 Spring Boot 默认变量（CONSOLE_LOG_PATTERN / FILE_LOG_PATTERN） -->
     <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
 

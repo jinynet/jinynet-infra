@@ -12,7 +12,6 @@
     <artifactId>jinynet-config-preset</artifactId>
     <description>
         Preset common YAML configurations. Each module loads configurations via spring.config.import
-        e.g.: spring.config.import=classpath:preset/application-jimmer.yml
     </description>
 
     <packaging>jar</packaging>

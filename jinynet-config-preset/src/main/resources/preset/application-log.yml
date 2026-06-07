@@ -1,7 +1,7 @@
 # ============================================================================
 # Jinynet 日志配置模板
 # 引用方式：
-#   spring.config.import: classpath:common/application-log.yml
+#   spring.config.import: classpath:perset/application-log.yml
 # ============================================================================
 
 # ---------- 日志 ----------
