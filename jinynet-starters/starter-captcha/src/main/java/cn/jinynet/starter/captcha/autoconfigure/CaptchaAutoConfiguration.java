@@ -23,18 +23,32 @@ import static cn.jinynet.starter.common.types.StarterConst.CONF_PREFIX;
 public class CaptchaAutoConfiguration {
 
     /**
-     * 当存在{@link RedisTemplate}时配置默认的验证码缓存服务
+     * 配置默认的验证码缓存服务
      */
     @Bean
-    @ConditionalOnMissingBean
-    public CaptchaCache captchaCache(RedisTemplate<String, CaptchaMetadata> redisTemplate) {
-        log.debug("默认的验证码缓存{}", CaptchaRedisCache.class);
-        return new CaptchaRedisCache(redisTemplate);
+    @ConditionalOnMissingBean({CaptchaCache.class, RedisTemplate.class})
+    public CaptchaCache caffeineCaptchaCache() {
+        log.debug("使用Caffeine本地缓存作为验证码缓存");
+        return new CaffeineCaptchaCache();
+    }
+
+    /**
+     * 当存在 Redis 时，使用 Redis 作为验证码缓存
+     */
+    @Bean
+    @ConditionalOnClass(RedisTemplate.class)
+    @ConditionalOnMissingBean(CaptchaCache.class)
+    public CaptchaCache redisCaptchaCache(RedisTemplate<String, Object> redisTemplate) {
+        log.debug("使用Redis作为验证码缓存");
+        @SuppressWarnings("unchecked")
+        RedisTemplate<String, CaptchaMetadata> metadataTemplate =
+                (RedisTemplate<String, CaptchaMetadata>) (RedisTemplate<?, ?>) redisTemplate;
+        return new RedisCaptchaCache(metadataTemplate);
     }
 
 
     /**
-     * 当存在{@link CaptchaCache}时配置默认图形验证码服务
+     * 启动图形验证码且配置了缓存时配置默认图形验证码服务
      */
     @Bean
     @ConditionalOnBean(CaptchaCache.class)
@@ -47,32 +61,8 @@ public class CaptchaAutoConfiguration {
     }
 
     /**
-     * 当存在{@link CaptchaCache}时配置邮件验证码服务
+     * 启动滑块验证码且配置了缓存时配置默认滑块验证码服务
      */
-    @Bean
-    @ConditionalOnBean(CaptchaCache.class)
-    @ConditionalOnMissingBean
-    @ConditionalOnBooleanProperty(prefix = CONF_PREFIX + ".email-captcha", value = "enable", matchIfMissing = true)
-    public EmailCaptchaService emailCaptchaService(EmailCaptchaProperties properties, CaptchaCache captchaCache,
-                                                   EmailCaptchaLimitCache emailCaptchaLimitCache
-    ) {
-        log.debug("默认的邮件验证码服务{}，开启验证{}", EmailCaptchaService.class, properties.isValidate());
-        return new EmailCaptchaService(properties, captchaCache, emailCaptchaLimitCache);
-    }
-
-    /**
-     * 当存在{@link RedisTemplate}时配置邮件验证码限制缓存服务
-     */
-    @Bean
-    @ConditionalOnBean(RedisTemplate.class)
-    @ConditionalOnMissingBean
-    @ConditionalOnBooleanProperty(prefix = CONF_PREFIX + ".email-captcha", value = "enable", matchIfMissing = true)
-    public EmailCaptchaLimitCache emailCaptchaLimitCache(EmailCaptchaProperties properties,
-                                                         RedisTemplate<String, EmailCaptchaLimitMetadata> redisTemplate) {
-        log.debug("默认的邮件验证码限流缓存{}", EmailCaptchaLimitCache.class);
-        return new EmailCaptchaLimitCache(properties, redisTemplate);
-    }
-
     @Bean
     @ConditionalOnBean(CaptchaCache.class)
     @ConditionalOnMissingBean
@@ -81,4 +71,44 @@ public class CaptchaAutoConfiguration {
         log.debug("默认的滑块验证码服务{}", SimpleSliderCaptchaService.class);
         return new SimpleSliderCaptchaService(properties, captchaCache);
     }
+
+    /**
+     * 启动邮件验证码且配置了缓存时配置默认邮件验证码限流缓存
+     */
+    @Bean
+    @ConditionalOnBean(value = CaptchaCache.class, name = "caffeineCaptchaCache")
+    @ConditionalOnMissingBean(EmailCaptchaLimitCache.class)
+    @ConditionalOnBooleanProperty(prefix = CONF_PREFIX + ".email-captcha", value = "enable", matchIfMissing = true)
+    public EmailCaptchaLimitCache emailCaptchaLimitCaffeineCache(EmailCaptchaProperties properties) {
+        log.debug("使用Caffeine作为邮件验证码限流缓存");
+        return new EmailCaptchaLimitCaffeineCache(properties);
+    }
+
+    /**
+     * 启动邮件验证码且配置了缓存时配置默认邮件验证码限流缓存
+     */
+    @Bean
+    @ConditionalOnBean(value = CaptchaCache.class, name = "redisCaptchaCache")
+    @ConditionalOnMissingBean(EmailCaptchaLimitCache.class)
+    @ConditionalOnBooleanProperty(prefix = CONF_PREFIX + ".email-captcha", value = "enable", matchIfMissing = true)
+    public EmailCaptchaLimitCache emailCaptchaLimitRedisCache(EmailCaptchaProperties properties, RedisTemplate<String, EmailCaptchaLimitMetadata> redisTemplate) {
+        log.debug("默认的邮件验证码限流缓存{}", EmailCaptchaLimitRedisCache.class);
+        return new EmailCaptchaLimitRedisCache(properties, redisTemplate);
+    }
+
+    /**
+     * 启动邮件验证码且配置了缓存时配置默认邮件验证码服务
+     */
+    @Bean
+    @ConditionalOnBean({CaptchaCache.class, EmailCaptchaLimitCache.class})
+    @ConditionalOnMissingBean
+    @ConditionalOnBooleanProperty(prefix = CONF_PREFIX + ".email-captcha", value = "enable", matchIfMissing = true)
+    public EmailCaptchaService emailCaptchaService(EmailCaptchaProperties properties,
+                                                   CaptchaCache captchaCache,
+                                                   EmailCaptchaLimitCache emailCaptchaLimitCache) {
+        log.debug("默认的邮件验证码服务{}，开启验证{}", EmailCaptchaService.class, properties.isValidate());
+        return new EmailCaptchaService(properties, captchaCache, emailCaptchaLimitCache);
+    }
+
+
 }

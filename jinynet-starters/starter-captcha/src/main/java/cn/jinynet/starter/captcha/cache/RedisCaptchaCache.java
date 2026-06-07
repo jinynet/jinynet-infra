@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
  * 验证码缓存实现
  */
 @RequiredArgsConstructor
-public class CaptchaRedisCache implements CaptchaCache {
+public class RedisCaptchaCache implements CaptchaCache {
 
     private static final String SPLIT = ":";
 
