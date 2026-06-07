@@ -1,4 +1,4 @@
-package cn.jinynet.demo.auth;
+package cn.jinynet.demo.auth.config;
 
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.slots.block.degrade.DegradeRule;

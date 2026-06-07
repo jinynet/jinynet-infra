@@ -16,8 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/auth")
 public class AuthController {
 
-
-
     @GetMapping("/login")
     @SentinelResource(value = "/auth/login", blockHandler = "handleLoginBlock")
     public String login(@RequestParam String username) {

@@ -39,6 +39,26 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
+        <dependency>
+            <groupId>cn.jinynet</groupId>
+            <artifactId>jinynet-config-preset</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.jinynet</groupId>
+            <artifactId>starter-captcha</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.jinynet</groupId>
+            <artifactId>starter-redis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.jinynet</groupId>
+            <artifactId>starter-postgresql</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.jinynet</groupId>
+            <artifactId>starter-jimmer</artifactId>
+        </dependency>
     </dependencies>
 
     <build>
@@ -46,6 +66,15 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.babyfish.jimmer</groupId>
+                            <artifactId>jimmer-apt</artifactId>
+                            <version>${jimmer.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

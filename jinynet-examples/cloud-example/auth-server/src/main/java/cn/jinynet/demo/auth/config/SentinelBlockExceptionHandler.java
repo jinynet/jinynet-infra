@@ -1,4 +1,4 @@
-package cn.jinynet.demo.auth;
+package cn.jinynet.demo.auth.config;
 
 import com.alibaba.csp.sentinel.adapter.spring.webmvc_v6x.callback.BlockExceptionHandler;
 import com.alibaba.csp.sentinel.slots.block.BlockException;

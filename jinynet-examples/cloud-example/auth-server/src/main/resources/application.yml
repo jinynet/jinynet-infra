@@ -1,9 +1,19 @@
 server:
-  port: 9410
+  port: 9411
 
 spring:
   application:
     name: auth-server
+  profiles:
+    active: dev
+  config:
+    import:
+      - classpath:preset/application-jimmer.yml
+      - classpath:preset/application-jinynet.yml
+      - classpath:preset/application-log.yml
+      - classpath:application-local.yml
+      - classpath:application-jinynet.yml
+      - optional:nacos:application-common.yml?refresh=true
   cloud:
     nacos:
       discovery:
@@ -24,10 +34,25 @@ spring:
       transport:
         dashboard: 172.16.1.12:8858 # 控制台地址
         port: 8719
-  config:
-    import:
-      - optional:nacos:application-common.yml?refresh=true
-      - classpath:application-local.yml
+  datasource:
+    url: jdbc:postgresql://172.16.1.12:5432/demo
+    driver-class-name: org.postgresql.Driver
+    username: ${PGSQL_USERNAME}
+    password: ${PGSQL_PASSWORD}
+#  data:
+#    redis:
+#      host: 172.16.1.12
+#      port: 6379
+#      username: ${REDIS_USERNAME}
+#      password: ${REDIS_PASSWORD}
+#      database: 0
+#      timeout: 3000
+#      lettuce:
+#        pool:
+#          enabled: true
+#          max-active: 10
+#          max-idle: 5
+#          min-idle: 1
 
 management:
   endpoint:

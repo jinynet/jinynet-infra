@@ -5,3 +5,9 @@ spring:
       config:
         username: your-username
         password: your-password
+  datasource:
+    username: your-username
+    password: your-password
+  data:
+    redis:
+      password: your-password

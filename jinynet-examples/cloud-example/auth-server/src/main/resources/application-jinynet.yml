@@ -1,0 +1,7 @@
+
+jinynet:
+  slider-captcha:
+    enable: true
+    validate: true
+  email-captcha:
+    enable: true
