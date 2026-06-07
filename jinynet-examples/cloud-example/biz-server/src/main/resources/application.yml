@@ -1,0 +1,36 @@
+server:
+  port: 9401
+
+spring:
+  application:
+    name: biz-server
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 172.16.1.12:8848
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+      config:
+        server-addr: 172.16.1.12:8848
+        username: ${NACOS_USERNAME}
+        password: ${NACOS_PASSWORD}
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+  config:
+    import:
+      - optional:nacos:application-demo.yml?refresh=true
+      - classpath:application-local.yml
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+logging:
+  level:
+    com.alibaba.cloud.nacos.configdata: debug

@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: server-example
+  config:
+    import:
+      - classpath:preset/application-jimmer.yml
+      - classpath:application-local.yml
+  jackson:
+    generator:
+      write_numbers_as_strings: true
+    # 下面这个是真正只让 Long 变 String 的配置（最标准）
+    mapper:
+      accept-case-insensitive-enums: true
+  datasource:
+    url: jdbc:postgresql://172.16.1.12:5432/demo
+    username: ${PG_USERNAME}
+    password: ${PG_PASSWORD}
+  flyway:
+    # 启用flyway（默认true）
+    enabled: true
+    # 脚本位置
+    locations: classpath:db/migration
+    # 生产必须关闭！禁止自动删库
+    clean-disabled: true
+    # 允许无序执行？生产必须false
+    out-of-order: false
+    # 项目已有库时使用：基于现有库建立基线
+    baseline-on-migrate: true
+    # 基线版本号
+    baseline-version: 1
+    # 编码
+    encoding: UTF-8
+    # 执行前是否校验脚本
+    validate-on-migrate: true

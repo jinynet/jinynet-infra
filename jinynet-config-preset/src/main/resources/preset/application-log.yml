@@ -1,0 +1,14 @@
+# ============================================================================
+# Jinynet 日志配置模板
+# 引用方式：
+#   spring.config.import: classpath:common/application-log.yml
+# ============================================================================
+
+# ---------- 日志 ----------
+logging:
+  level:
+    root: info
+    cn.jinynet: debug
+    org.babyfish.jimmer: warn
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"

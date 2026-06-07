@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <artifactId>jinynet-infra</artifactId>
+        <groupId>cn.jinynet</groupId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>jinynet-dependencies</artifactId>
+
+    <description>
+        Project's infrastructure dependency management
+    </description>
+
+    <packaging>pom</packaging>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- 统一版本管理：所有子模块直接引用，无需指定版本 -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- 基础组件 -->
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-redis</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-log</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-mail</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-sms</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-captcha</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-crypto</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-web</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-jimmer</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-rbac</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-file</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-lucene</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>starter-postgresql</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- 配置文件 -->
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>jinynet-config-preset</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+
+</project>

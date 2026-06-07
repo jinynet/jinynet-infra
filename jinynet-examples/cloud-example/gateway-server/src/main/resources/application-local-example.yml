@@ -1,0 +1,7 @@
+# 示例配置 - 请复制为 application-local.yml 并填写真实值
+spring:
+  cloud:
+    nacos:
+      config:
+        username: your-username
+        password: your-password

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>cn.jinynet</groupId>
+        <artifactId>jinynet-infra</artifactId>
+        <version>0.1.0</version>
+    </parent>
+    <artifactId>jinynet-starters</artifactId>
+    <description>
+        Starter components encapsulated for various scenarios
+    </description>
+
+    <packaging>pom</packaging>
+    <modules>
+        <module>starter-common</module>
+        <module>starter-redis</module>
+        <module>starter-captcha</module>
+        <module>starter-crypto</module>
+        <module>starter-postgresql</module>
+        <module>starter-jimmer</module>
+        <module>starter-web</module>
+        <module>starter-log</module>
+        <module>starter-mail</module>
+        <module>starter-sms</module>
+        <module>starter-rbac</module>
+        <module>starter-file</module>
+        <module>starter-lucene</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>jinynet-dependencies</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+</project>

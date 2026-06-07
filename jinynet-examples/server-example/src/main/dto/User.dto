@@ -1,0 +1,19 @@
+export cn.jinynet.demo.user.User
+ -> package cn.jinynet.demo.user.dto
+
+UserView {
+    #allScalars
+    -password
+}
+
+input UserFrom {
+    #allScalars
+    -id
+    -createdAt
+    -updatedAt
+}
+
+specification UserSpecification {
+    like(username)
+    eq(email)
+}

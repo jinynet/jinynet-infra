@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>cn.jinynet</groupId>
+        <artifactId>jinynet-starters</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>starter-rbac</artifactId>
+
+    <description>
+        RBAC 基础设施：Sa-Token 统一异常处理、登录流程模板、公共认证类型
+    </description>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Sa-Token -->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-spring-boot3-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-jwt</artifactId>
+        </dependency>
+        <!-- Spring Web（@RestControllerAdvice 等注解） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- 依赖基础组件 -->
+        <dependency>
+            <groupId>cn.jinynet</groupId>
+            <artifactId>starter-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.jinynet</groupId>
+            <artifactId>starter-crypto</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

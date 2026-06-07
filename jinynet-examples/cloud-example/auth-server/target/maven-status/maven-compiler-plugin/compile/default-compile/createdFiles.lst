@@ -1,0 +1,7 @@
+cn\jinynet\demo\auth\controller\AuthController.class
+cn\jinynet\demo\auth\types\NacosConfigInfo.class
+cn\jinynet\demo\auth\SentinelRuleConfig.class
+cn\jinynet\demo\auth\AuthApplication.class
+cn\jinynet\demo\auth\SentinelBlockExceptionHandler.class
+cn\jinynet\demo\auth\controller\TestController.class
+META-INF\spring-configuration-metadata.json
