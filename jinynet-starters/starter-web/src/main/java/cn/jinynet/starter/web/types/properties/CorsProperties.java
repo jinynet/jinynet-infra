@@ -29,12 +29,12 @@ public class CorsProperties {
     /**
      * 允许的HTTP方法
      */
-    private List<String> allowedMethods = List.of("GET", "POST", "PUT", "DELETE");
+    private List<String> allowedMethods = List.of("OPTIONS", "GET", "POST", "PUT", "DELETE");
 
     /**
      * 允许的请求头
      */
-    private List<String> allowedHeaders = List.of("Content-Type", "Authorization", "X-Requested-With");
+    private List<String> allowedHeaders = List.of("*");
 
     /**
      * 暴露的响应头

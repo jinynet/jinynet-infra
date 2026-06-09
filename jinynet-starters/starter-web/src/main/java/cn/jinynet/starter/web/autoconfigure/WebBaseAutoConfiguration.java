@@ -60,7 +60,22 @@ public class WebBaseAutoConfiguration {
     }
 
     /**
-     * 安全头过滤器自动配置（优先级最高）
+     * CORS过滤器自动配置（最高优先级，确保预检请求最先处理）
+     */
+    @Bean
+    @ConditionalOnMissingBean(CorsFilter.class)
+    @ConditionalOnProperty(prefix = CONF_PREFIX + ".cors", name = "enable", havingValue = "true", matchIfMissing = true)
+    public FilterRegistrationBean<CorsFilter> corsFilter(CorsProperties properties) {
+        log.debug("默认的CORS过滤器");
+        FilterRegistrationBean<CorsFilter> registrationBean = new FilterRegistrationBean<>();
+        registrationBean.setFilter(new CorsFilter(properties));
+        registrationBean.setOrder(-1);
+        registrationBean.addUrlPatterns("/*");
+        return registrationBean;
+    }
+
+    /**
+     * 安全头过滤器自动配置
      */
     @Bean
     @ConditionalOnMissingBean(SecurityHeadersFilter.class)
@@ -69,7 +84,7 @@ public class WebBaseAutoConfiguration {
         log.debug("默认的安全头过滤器");
         FilterRegistrationBean<SecurityHeadersFilter> registrationBean = new FilterRegistrationBean<>();
         registrationBean.setFilter(new SecurityHeadersFilter(properties));
-        registrationBean.setOrder(0);  // 最高优先级，确保安全头最先设置
+        registrationBean.setOrder(1);
         registrationBean.addUrlPatterns("/*");
         return registrationBean;
     }
@@ -84,22 +99,7 @@ public class WebBaseAutoConfiguration {
         log.debug("默认的XSS过滤器");
         FilterRegistrationBean<XssFilter> registrationBean = new FilterRegistrationBean<>();
         registrationBean.setFilter(new XssFilter(properties));
-        registrationBean.setOrder(1);
-        registrationBean.addUrlPatterns("/*");
-        return registrationBean;
-    }
-
-    /**
-     * CORS过滤器自动配置
-     */
-    @Bean
-    @ConditionalOnMissingBean(CorsFilter.class)
-    @ConditionalOnProperty(prefix = CONF_PREFIX + ".cors", name = "enable", havingValue = "true", matchIfMissing = true)
-    public FilterRegistrationBean<CorsFilter> corsFilter(CorsProperties properties) {
-        log.debug("默认的CORS过滤器");
-        FilterRegistrationBean<CorsFilter> registrationBean = new FilterRegistrationBean<>();
-        registrationBean.setFilter(new CorsFilter(properties));
-        registrationBean.setOrder(3);
+        registrationBean.setOrder(2);
         registrationBean.addUrlPatterns("/*");
         return registrationBean;
     }

@@ -39,8 +39,8 @@ public class CorsFilter extends OncePerRequestFilter {
         // 设置允许的源
         List<String> allowedOrigins = corsProperties.getAllowedOrigins();
         String origin = request.getHeader("Origin");
-        if (origin != null && !allowedOrigins.isEmpty()) {
-            if (allowedOrigins.contains("*")) {
+        if (origin != null) {
+            if (allowedOrigins.isEmpty() || allowedOrigins.contains("*")) {
                 response.setHeader("Access-Control-Allow-Origin", origin);
             } else if (allowedOrigins.contains(origin)) {
                 response.setHeader("Access-Control-Allow-Origin", origin);

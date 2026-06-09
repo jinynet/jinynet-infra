@@ -1,5 +1,7 @@
 package cn.jinynet.starter.rbac.types;
 
+import java.io.Serializable;
+
 /**
  * 系统用户标识接口
  * <p>
@@ -9,7 +11,7 @@ package cn.jinynet.starter.rbac.types;
  * @author jinty
  * @since 1.0
  */
-public interface SysUser {
+public interface SysUser extends Serializable {
 
     /**
      * 用户唯一标识

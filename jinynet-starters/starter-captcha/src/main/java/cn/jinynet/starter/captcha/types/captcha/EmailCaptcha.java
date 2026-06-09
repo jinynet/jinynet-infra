@@ -17,4 +17,13 @@ public class EmailCaptcha extends AbstractCaptcha {
         CaptchaMetadata cacheData = CaptchaMetadata.of(id, code, expires);
         return new EmailCaptcha(cacheData);
     }
+
+    /**
+     * 获取验证码
+     *
+     * @return 验证码
+     */
+    public String getCode() {
+        return cacheData.getCode();
+    }
 }

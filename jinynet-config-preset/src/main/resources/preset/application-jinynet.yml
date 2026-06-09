@@ -52,7 +52,7 @@ jinynet:
   email-captcha:
     enable: false
     validate: true
-    length: 4
+    length: 6
     prefix: "email-captcha"
     timeout: 300
     interval: 60
@@ -61,4 +61,16 @@ jinynet:
     validate: true
     prefix: "slider-captcha"
     timeout: 180
+  email:
+    mode: PROPERTIES
+    env: dev
+    host: smtp.example.com
+    username: your-email@example.com
+    password: your-password
+    protocol: smtp
+    port: 465
+    ssl: true
+    auth: true
+    debug: false
+    encoding: UTF-8
 
