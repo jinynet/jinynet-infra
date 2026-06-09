@@ -13,7 +13,7 @@
         基础设施模块：依赖管理、场景starter、配置文件
     </description>
     <modules>
-        <module>jinynet-dependencies</module>
+        <module>jinynet-bom</module>
         <module>jinynet-starters</module>
         <module>jinynet-config-preset</module>
         <module>jinynet-examples</module>

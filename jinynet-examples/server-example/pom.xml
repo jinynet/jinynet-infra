@@ -21,7 +21,7 @@
         <dependencies>
             <dependency>
                 <groupId>cn.jinynet</groupId>
-                <artifactId>jinynet-dependencies</artifactId>
+                <artifactId>jinynet-bom</artifactId>
                 <version>${project.version}</version>
                 <type>pom</type>
                 <scope>import</scope>

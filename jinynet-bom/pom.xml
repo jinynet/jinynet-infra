@@ -9,7 +9,7 @@
         <version>0.1.0</version>
     </parent>
 
-    <artifactId>jinynet-dependencies</artifactId>
+    <artifactId>jinynet-bom</artifactId>
 
     <description>
         Project's infrastructure dependency management
