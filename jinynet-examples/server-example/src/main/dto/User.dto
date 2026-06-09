@@ -13,6 +13,13 @@ input UserFrom {
     -updatedAt
 }
 
+input UserFromWithoutPassword {
+    #allScalars
+    -id
+    -password
+    -createdAt
+    -updatedAt
+}
 specification UserSpecification {
     like(username)
     eq(email)

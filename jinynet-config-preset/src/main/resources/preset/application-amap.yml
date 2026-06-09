@@ -1,0 +1,3 @@
+amap:
+  key: ${your.amap.key}
+  secret:

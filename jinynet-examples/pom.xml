@@ -8,7 +8,6 @@
         <artifactId>jinynet-infra</artifactId>
         <version>0.1.0</version>
     </parent>
-
     <artifactId>jinynet-examples</artifactId>
     <description>
         Infrastructure usage examples

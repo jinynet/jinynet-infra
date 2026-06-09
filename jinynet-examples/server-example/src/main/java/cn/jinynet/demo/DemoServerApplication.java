@@ -16,9 +16,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @EnableDtoGeneration
 @EnableImplicitApi
 @SpringBootApplication
-public class DemoApplication {
+public class DemoServerApplication {
     public static void main(String[] args) {
-        SpringApplication.run(DemoApplication.class, args);
+        SpringApplication.run(DemoServerApplication.class, args);
         log.info("启动成功");
         log.info("接口文档：http://localhost:8080/openapi.html");
     }

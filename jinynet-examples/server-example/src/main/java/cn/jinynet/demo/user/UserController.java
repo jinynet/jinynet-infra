@@ -1,14 +1,18 @@
 package cn.jinynet.demo.user;
 
 import cn.jinynet.demo.user.dto.UserFrom;
+import cn.jinynet.demo.user.dto.UserFromWithoutPassword;
 import cn.jinynet.demo.user.dto.UserSpecification;
 import cn.jinynet.demo.user.dto.UserView;
 import cn.jinynet.starter.common.types.request.PageRequest;
 import cn.jinynet.starter.common.types.result.Result;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.babyfish.jimmer.Page;
 import org.babyfish.jimmer.client.meta.Api;
 import org.babyfish.jimmer.sql.JSqlClient;
+import org.babyfish.jimmer.sql.ast.mutation.SaveMode;
+import org.babyfish.jimmer.sql.ast.mutation.SimpleSaveResult;
 import org.babyfish.jimmer.sql.ast.query.Order;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
  * @author jinty
  * @since 1.0
  */
+@Slf4j
 @Api({"user", "auth"})
 @RestController
 @RequestMapping("/users")
@@ -80,8 +85,14 @@ public class UserController {
      * @return 是否更新成功
      */
     @PostMapping("/{id}")
-    public Result<Boolean> updateUser(@PathVariable long id, @RequestBody UserFrom user) {
-        return Result.success(sqlClient.save(user.toEntityById(id)).isModified());
+    public Result<Integer> updateUser(@PathVariable long id, @RequestBody UserFromWithoutPassword user) {
+        User produce = UserDraft.$.produce(user.toEntityById(id), draft -> {
+        });
+        SimpleSaveResult<User> result = sqlClient.saveCommand(produce).setMode(SaveMode.UPDATE_ONLY)
+                .execute();
+        User modifiedEntity = result.getModifiedEntity();
+        log.info(modifiedEntity.idCard());
+        return Result.success(result.getAffectedRowCount(User.class));
     }
 
     /**

@@ -1,6 +1,8 @@
 spring:
   application:
     name: server-example
+  profiles:
+    active: prod
   config:
     import:
       - classpath:preset/application-jimmer.yml

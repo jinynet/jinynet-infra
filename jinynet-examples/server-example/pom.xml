@@ -44,7 +44,15 @@
         </dependency>
         <dependency>
             <groupId>cn.jinynet</groupId>
+            <artifactId>starter-sensitive</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.jinynet</groupId>
             <artifactId>jinynet-config-preset</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.jinynet</groupId>
+            <artifactId>jinynet-amap-sdk</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -63,6 +71,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.15.0</version>
                 <configuration>
                     <source>${maven.compiler.source}</source>
                     <target>${maven.compiler.target}</target>
@@ -94,6 +103,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.0</version>
                 <configuration>
                     <encoding>UTF-8</encoding>
                     <delimiters>

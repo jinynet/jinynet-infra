@@ -2,9 +2,12 @@ package cn.jinynet.demo.user;
 
 import cn.jinynet.starter.jimmer.convertor.EmailDesensitizer;
 import cn.jinynet.starter.jimmer.generator.SnowflakeIdGenerator;
+import cn.jinynet.starter.sensitive.annotation.SensitiveJson;
+import cn.jinynet.starter.sensitive.types.SensitiveTypeEnum;
 import jakarta.validation.constraints.NotEmpty;
 import org.babyfish.jimmer.jackson.JsonConverter;
 import org.babyfish.jimmer.sql.*;
+import org.jetbrains.annotations.Nullable;
 
 import java.time.LocalDateTime;
 
@@ -41,6 +44,14 @@ public interface User {
      */
     @JsonConverter(EmailDesensitizer.class)
     String email();
+
+    /**
+     * 身份证号码
+     */
+    @Nullable
+    @Column(name = "id_card")
+    @SensitiveJson(type = SensitiveTypeEnum.ID_CARD, handler = MyIDCardDesensitizer.class)
+    String idCard();
 
 
     String role();
