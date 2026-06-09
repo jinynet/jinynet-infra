@@ -129,9 +129,9 @@
             <appender-ref ref="ASYNC_FILE_ERROR"/>
         </root>
 
-        <logger name="org.babyfish.jimmer" level="INFO" additivity="false">
+        <logger name="org.babyfish.jimmer" level="DEBUG" additivity="false">
             <appender-ref ref="ASYNC_FILE_SQL"/>
         </logger>
-        <logger name="cn.jinynet" level="INFO"/>
+        <logger name="cn.jinynet" level="DEBUG"/>
     </springProfile>
 </included>
