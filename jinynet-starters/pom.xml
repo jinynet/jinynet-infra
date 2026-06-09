@@ -28,6 +28,7 @@
         <module>starter-rbac</module>
         <module>starter-file</module>
         <module>starter-lucene</module>
+        <module>starter-sensitive</module>
     </modules>
 
     <properties>
