@@ -122,7 +122,7 @@
         <logger name="cn.jinynet" level="INFO"/>
     </springProfile>
 
-    <springProfile name="!dev &amp; !prod">
+    <springProfile name="">
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
             <appender-ref ref="ASYNC_FILE_ALL"/>
