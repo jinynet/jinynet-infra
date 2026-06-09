@@ -33,6 +33,10 @@
             <groupId>org.babyfish.jimmer</groupId>
             <artifactId>jimmer-client-scalar</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.babyfish.jimmer</groupId>
+            <artifactId>jimmer-client-swagger</artifactId>
+        </dependency>
         <!-- 依赖 starter-common 的 Result/异常体系 -->
         <dependency>
             <groupId>cn.jinynet</groupId>

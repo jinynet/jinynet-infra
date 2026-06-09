@@ -11,7 +11,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 
 /**
- * Security自动配置
+ * Crypto自动配置
  *
  * @author jinty
  */
