@@ -1,12 +1,15 @@
 package cn.jinynet.demo.user;
 
 import cn.jinynet.starter.jimmer.convertor.EmailDesensitizer;
-import cn.jinynet.starter.jimmer.generator.SnowflakeIdGenerator;
+import cn.jinynet.starter.jimmer.entity.EntityId;
 import cn.jinynet.starter.sensitive.annotation.SensitiveJson;
 import cn.jinynet.starter.sensitive.types.SensitiveTypeEnum;
 import jakarta.validation.constraints.NotEmpty;
 import org.babyfish.jimmer.jackson.JsonConverter;
-import org.babyfish.jimmer.sql.*;
+import org.babyfish.jimmer.sql.Column;
+import org.babyfish.jimmer.sql.Entity;
+import org.babyfish.jimmer.sql.Key;
+import org.babyfish.jimmer.sql.Table;
 import org.jetbrains.annotations.Nullable;
 
 import java.time.LocalDateTime;
@@ -21,11 +24,7 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Table(name = "\"user\"")
-public interface User {
-    @Id
-    @GeneratedValue(generatorType = SnowflakeIdGenerator.class)
-    long id();
-
+public interface User extends EntityId {
     /**
      * 用户名
      */
