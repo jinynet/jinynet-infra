@@ -3,11 +3,13 @@ package cn.jinynet.sdk.amap.api;
 import cn.jinynet.sdk.amap.client.AMapHttpExecutor;
 import cn.jinynet.sdk.amap.types.AmapBaseResponse;
 import cn.jinynet.sdk.amap.types.AmapRequest;
+import cn.jinynet.sdk.base.annotation.SdkLog;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -29,8 +31,9 @@ public class ReGepApi extends AbstractApi {
      * @param req 请求参数
      * @return 响应结果
      */
+    @SdkLog(description = "逆地理编码接口")
     public Response getRegeo(Request req) {
-        return http.get(AmapApis.RE_GEO.getPath(), req, Response.class);
+        return http.get(AmapApis.RE_GEO, req, Response.class);
     }
 
     /**
@@ -134,17 +137,17 @@ public class ReGepApi extends AbstractApi {
 
         @Override
         public Map<String, String> toParamMap() {
-            return Map.of(
-                    "location", location,
-                    "poitype", poitype,
-                    "radius", radius != null ? String.valueOf(radius) : null,
-                    "extensions", extensions,
-                    "roadlevel", roadlevel != null ? String.valueOf(roadlevel) : null,
-                    "sig", sig,
-                    "output", output,
-                    "callback", callback,
-                    "homeorcorp", homeorcorp != null ? String.valueOf(homeorcorp) : null
-            );
+            Map<String, String> map = new HashMap<>();
+            map.put("location", location);
+            if (poitype != null) map.put("poitype", poitype);
+            if (radius != null) map.put("radius", String.valueOf(radius));
+            if (extensions != null) map.put("extensions", extensions);
+            if (roadlevel != null) map.put("roadlevel", String.valueOf(roadlevel));
+            if (sig != null) map.put("sig", sig);
+            if (output != null) map.put("output", output);
+            if (callback != null) map.put("callback", callback);
+            if (homeorcorp != null) map.put("homeorcorp", String.valueOf(homeorcorp));
+            return map;
         }
     }
 

@@ -2,6 +2,7 @@ package cn.jinynet.sdk.amap.api;
 
 import cn.jinynet.sdk.amap.client.AMapHttpExecutor;
 import cn.jinynet.sdk.amap.types.AmapRequest;
+import cn.jinynet.sdk.base.annotation.SdkLog;
 import lombok.Data;
 import org.jetbrains.annotations.Nullable;
 
@@ -25,8 +26,9 @@ public class StaticMapApi extends AbstractApi {
      * @param req 请求参数
      * @return 静态地图URL
      */
+    @SdkLog(description = "静态地图接口")
     public byte[] getStaticMap(Request req) {
-        return http.getBytes(AmapApis.STATIC_MAP.getPath(), req);
+        return http.getBytes(AmapApis.STATIC_MAP, req);
     }
 
     /**

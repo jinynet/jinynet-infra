@@ -3,6 +3,9 @@ package cn.jinynet.sdk.amap.api;
 import cn.jinynet.sdk.amap.client.AMapHttpExecutor;
 import cn.jinynet.sdk.amap.types.AmapBaseResponse;
 import cn.jinynet.sdk.amap.types.AmapRequest;
+import cn.jinynet.sdk.amap.utils.StringOrArrayDeserializer;
+import cn.jinynet.sdk.base.annotation.SdkLog;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -27,8 +30,9 @@ public class IpLocationApi extends AbstractApi {
      * @param req 请求参数
      * @return 响应结果
      */
+    @SdkLog(description = "IP 定位接口")
     public Response getIpLocation(Request req) {
-        return http.get(AmapApis.IP_LOCATION.getPath(), req, Response.class);
+        return http.get(AmapApis.IP_LOCATION, req, Response.class);
     }
 
     /**
@@ -69,37 +73,17 @@ public class IpLocationApi extends AbstractApi {
     @EqualsAndHashCode(callSuper = true)
     @Data
     public static class Response extends AmapBaseResponse {
-        /**
-         * 省份名称
-         * <p>
-         * 若为直辖市则显示直辖市名称；
-         * <p>
-         * 如果在局域网 IP 网段内，则返回“局域网”；
-         * <p>
-         * 非法 IP 以及国外 IP 则返回空
-         */
+
+        @JsonDeserialize(using = StringOrArrayDeserializer.class)
         private String province;
-        /**
-         * 城市名称
-         * <p>
-         * 若为直辖市则显示直辖市名称；
-         * <p>
-         * 如果为局域网网段内 IP 或者非法 IP 或国外 IP，则返回空
-         */
-        private Object city;
 
-        /**
-         * 城市的 adcode 编码
-         * <p>
-         * adcode 信息可参考 <a href="https://lbs.amap.com/api/webservice/download">城市编码表</a> 获取
-         */
-        private Object adcode;
+        @JsonDeserialize(using = StringOrArrayDeserializer.class)
+        private String city;
 
-        /**
-         * 所在城市矩形区域范围
-         * <p>
-         * 所在城市范围的左下右上对标对
-         */
-        private Object rectangle;
+        @JsonDeserialize(using = StringOrArrayDeserializer.class)
+        private String adcode;
+
+        @JsonDeserialize(using = StringOrArrayDeserializer.class)
+        private String rectangle;
     }
 }

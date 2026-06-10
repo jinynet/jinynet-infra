@@ -2,27 +2,36 @@ package cn.jinynet.sdk.amap.client;
 
 import cn.jinynet.sdk.amap.config.AmapProperties;
 import cn.jinynet.sdk.amap.types.AmapBaseResponse;
-import cn.jinynet.sdk.amap.types.exception.AmapHttpException;
 import cn.jinynet.sdk.amap.types.AmapRequest;
+import cn.jinynet.sdk.amap.types.exception.AmapHttpException;
 import cn.jinynet.sdk.amap.utils.SignGenerator;
-import com.fasterxml.jackson.core.JsonProcessingException;
+import cn.jinynet.sdk.base.spi.SdkApi;
+import cn.jinynet.sdk.base.spi.SdkRequestContext;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.*;
 
 import java.io.IOException;
 import java.util.Map;
-import java.util.Objects;
 import java.util.TreeMap;
 
 /**
  * Http 请求执行器
+ * <p>
+ * 负责：
+ * <ul>
+ *     <li>请求 URL 构建（含签名参数）</li>
+ *     <li>同步 HTTP 请求执行</li>
+ *     <li>异常统一包装为 {@link AmapHttpException}</li>
+ *     <li>向 {@link SdkRequestContext} 写入 provider / url / params 元信息，供上层切面记录结构化日志</li>
+ * </ul>
  *
  * @author jinty
  * @since 1.0
  */
 @Slf4j
 public class AMapHttpExecutor {
+
     private final AmapProperties config;
     private final OkHttpClient okHttpClient;
     private final ObjectMapper objectMapper;
@@ -33,136 +42,148 @@ public class AMapHttpExecutor {
         this.objectMapper = new ObjectMapper();
     }
 
-    public String getString(String path, AmapRequest request) {
-        try {
-            // 1. 构建参数（排序 + 自动加 key + 签名）
-            Map<String, String> params = buildParams(request);
-
-            // 2. 构建完整 URL
-            HttpUrl httpUrl = buildHttpUrl(path, params);
-
-            // 3. 构建 Request
-            Request okRequest = new Request.Builder()
-                    .url(httpUrl)
-                    .get()
-                    .build();
-
-            // 4. 执行请求
-            log.debug("高德接口请求：{}", httpUrl);
-            try (Response response = okHttpClient.newCall(okRequest).execute()) {
-                if (!response.isSuccessful()) {
-                    throw new AmapHttpException("高德接口请求失败，HTTP状态码：" + response.code());
-                }
-
-                ResponseBody body = response.body();
-                if (body == null) {
-                    throw new AmapHttpException("高德接口返回空数据");
-                }
-                String res = body.string();
-                log.debug("高德接口返回：{}", res);
-                return res;
-            }
-        } catch (IOException e) {
-            log.error("网络请求异常", e);
-            throw new AmapHttpException("网络请求异常", e);
-        }
-    }
-
-    public byte[] getBytes(String path, AmapRequest request) {
-        try {
-            // 1. 构建参数（排序 + 自动加 key + 签名）
-            Map<String, String> params = buildParams(request);
-
-            // 2. 构建完整 URL
-            HttpUrl httpUrl = buildHttpUrl(path, params);
-
-            // 3. 构建 Request
-            Request okRequest = new Request.Builder()
-                    .url(httpUrl)
-                    .get()
-                    .build();
-
-            // 4. 执行请求
-            try (Response response = okHttpClient.newCall(okRequest).execute()) {
-                if (!response.isSuccessful()) {
-                    throw new AmapHttpException("高德接口请求失败，HTTP状态码：" + response.code());
-                }
-
-                ResponseBody body = response.body();
-                if (body == null) {
-                    throw new AmapHttpException("高德接口返回空数据");
-                }
-                return body.bytes();
-            }
-        } catch (IOException e) {
-            log.error("网络请求异常", e);
-            throw new AmapHttpException("网络请求异常", e);
-        }
-    }
-
-
-    // ==================== 带返回对象解析的 GET ====================
-    public <T extends AmapBaseResponse> T get(String path, AmapRequest request, Class<T> clazz) {
-        String json = getString(path, request);
-        T t;
-        if (json.startsWith("{")) {
-            try {
-                t = objectMapper.readValue(json, clazz);
-                if (!t.isSuccess()) {
-                    throw new AmapHttpException(t.getInfo());
-                }
-            } catch (JsonProcessingException e) {
-                throw new RuntimeException(e);
-            }
-        } else {
-            t = null;
-        }
-        return t;
-    }
-
+//    /**
+//     * 执行 GET 请求并返回字符串响应
+//     */
+//    public String getString(String path, AmapRequest request) {
+//        return getStringInternal(path, request, null);
+//    }
+//
+//    /**
+//     * 执行 GET 请求并返回字符串响应（传入 SdkApi 可为切面提供更精确的 provider/description）
+//     */
+//    public String getString(SdkApi api, AmapRequest request) {
+//        return getStringInternal(api.getPath(), request, api);
+//    }
+//
+//    /**
+//     * 执行 GET 请求并返回字节数组响应（用于静态地图等场景）
+//     */
+//    public byte[] getBytes(String path, AmapRequest request) {
+//        HttpUrl url = buildHttpUrl(path, request);
+//        Map<String, String> params = buildParams(request);
+//        SdkRequestContext.set(null, url.toString(), params);
+//        try (Response response = doExecute(url)) {
+//            ResponseBody body = response.body();
+//            if (body == null) {
+//                throw new AmapHttpException("高德接口返回空数据");
+//            }
+//            return body.bytes();
+//        } catch (IOException e) {
+//            throw new AmapHttpException("读取响应失败: " + e.getMessage(), e);
+//        }
+//    }
 
     /**
-     * 构建参数（含签名）
-     *
-     * @param request 请求参数对象
-     * @return map参数
+     * 执行 GET 请求并返回字节数组响应（传入 SdkApi 可为切面提供更精确的 provider/description）
      */
+    public byte[] getBytes(SdkApi api, AmapRequest request) {
+        HttpUrl url = buildHttpUrl(api.getPath(), request);
+        Map<String, String> params = buildParams(request);
+        SdkRequestContext.set(api, url.toString(), params);
+        try (Response response = doExecute(url)) {
+            ResponseBody body = response.body();
+            if (body == null) {
+                throw new AmapHttpException("高德接口返回空数据");
+            }
+            return body.bytes();
+        } catch (IOException e) {
+            throw new AmapHttpException("读取响应失败: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * 执行 GET 请求并解析为响应对象
+     */
+    public <T extends AmapBaseResponse> T get(String path, AmapRequest request, Class<T> clazz) {
+        return getInternal(path, request, clazz, null);
+    }
+
+    /**
+     * 执行 GET 请求并解析为响应对象（推荐：传递 SdkApi 可获得更准确的 provider/description 日志）
+     */
+    public <T extends AmapBaseResponse> T get(SdkApi api, AmapRequest request, Class<T> clazz) {
+        return getInternal(api.getPath(), request, clazz, api);
+    }
+
+    private String getStringInternal(String path, AmapRequest request, SdkApi api) {
+        HttpUrl url = buildHttpUrl(path, request);
+        Map<String, String> params = buildParams(request);
+        SdkRequestContext.set(api, url.toString(), params);
+        try (Response response = doExecute(url)) {
+            ResponseBody body = response.body();
+            if (body == null) {
+                throw new AmapHttpException("高德接口返回空数据");
+            }
+            return body.string();
+        } catch (IOException e) {
+            throw new AmapHttpException("读取响应失败: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * 执行 GET 请求并解析为响应对象（传入 SdkApi 可为切面提供更精确的 provider/description）
+     */
+    private <T extends AmapBaseResponse> T getInternal(String path, AmapRequest request, Class<T> clazz, SdkApi api) {
+        String json = getStringInternal(path, request, api);
+        try {
+            T t = objectMapper.readValue(json, clazz);
+            if (t == null) {
+                throw new AmapHttpException("响应解析失败，返回对象为 null");
+            }
+            if (!t.isSuccess()) {
+                throw new AmapHttpException(t.getInfo(), t.getInfocode());
+            }
+            return t;
+        } catch (IOException e) {
+            throw new AmapHttpException("JSON解析失败: " + e.getMessage(), e);
+        }
+    }
+
+    private Response doExecute(HttpUrl url) {
+        Request okRequest = new Request.Builder().url(url).get().build();
+        try {
+            Response response = okHttpClient.newCall(okRequest).execute();
+            if (!response.isSuccessful()) {
+                throw new AmapHttpException("HTTP " + response.code() + " " + response.message());
+            }
+            return response;
+        } catch (IOException e) {
+            throw new AmapHttpException("网络请求异常: " + e.getMessage(), e);
+        }
+    }
+
+    private HttpUrl buildHttpUrl(String path, AmapRequest request) {
+        Map<String, String> params = buildParams(request);
+        HttpUrl base = HttpUrl.parse(config.getBaseUrl());
+        if (base == null) {
+            throw new AmapHttpException("无效的高德 baseUrl: " + config.getBaseUrl());
+        }
+        HttpUrl.Builder urlBuilder = base.newBuilder();
+        if (path != null && !path.isEmpty()) {
+            String p = path.startsWith("/") ? path.substring(1) : path;
+            for (String seg : p.split("/")) {
+                if (!seg.isEmpty()) {
+                    urlBuilder.addPathSegment(seg);
+                }
+            }
+        }
+        for (Map.Entry<String, String> entry : params.entrySet()) {
+            if (entry.getValue() == null || entry.getValue().isEmpty()) {
+                continue;
+            }
+            urlBuilder.addQueryParameter(entry.getKey(), entry.getValue());
+        }
+        return urlBuilder.build();
+    }
+
     private Map<String, String> buildParams(AmapRequest request) {
-        // TreeMap 自动按 ASCII 排序（高德签名必须排序）
-
-        // 放入请求 DTO 里的所有参数
         Map<String, String> params = new TreeMap<>(request.toParamMap());
-
-        // 自动填入 key
         params.put("key", config.getKey());
-
-        // 自动签名
         if (config.getSecret() != null && !config.getSecret().isEmpty()) {
             String sig = SignGenerator.generate(params, config.getSecret());
             params.put("sig", sig);
         }
-
         return params;
-    }
-
-    // ==================== OkHttp 专用构建 URL ====================
-    private HttpUrl buildHttpUrl(String path, Map<String, String> params) {
-        HttpUrl.Builder urlBuilder = Objects.requireNonNull(HttpUrl.parse(config.getBaseUrl())).newBuilder();
-
-        // 拼接路径
-        if (path.startsWith("/")) {
-            path = path.substring(1);
-        }
-        urlBuilder.addPathSegments(path);
-
-        // 拼接参数
-        for (Map.Entry<String, String> entry : params.entrySet()) {
-            String key = entry.getKey();
-            String value = entry.getValue();
-            if (value == null || value.isEmpty()) continue;
-            urlBuilder.addQueryParameter(key, value);
-        }
-
-        return urlBuilder.build();
     }
 }

@@ -3,6 +3,7 @@ package cn.jinynet.sdk.amap.api;
 import cn.jinynet.sdk.amap.client.AMapHttpExecutor;
 import cn.jinynet.sdk.amap.types.AmapBaseResponse;
 import cn.jinynet.sdk.amap.types.AmapRequest;
+import cn.jinynet.sdk.base.annotation.SdkLog;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -29,8 +30,9 @@ public class GeoApi extends AbstractApi {
      * @param req 获取地理编码请求参数
      * @return 响应结果
      */
+    @SdkLog(description = "地理编码接口")
     public Response getGeo(Request req) {
-        return http.get(AmapApis.GEO.getPath(), req, Response.class);
+        return http.get(AmapApis.GEO, req, Response.class);
     }
 
     /**
@@ -79,10 +81,11 @@ public class GeoApi extends AbstractApi {
 
         @Override
         public Map<String, String> toParamMap() {
+            String outputVal = output == null || output.isBlank() ? "JSON" : output;
             return Map.of(
                     "address", address == null ? "" : address,
                     "city", city == null ? "" : city,
-                    "output", output == null ? "" : output,
+                    "output", outputVal,
                     "callback", callback == null ? "" : callback
             );
         }

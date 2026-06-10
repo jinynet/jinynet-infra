@@ -3,6 +3,7 @@ package cn.jinynet.sdk.amap.api;
 import cn.jinynet.sdk.amap.client.AMapHttpExecutor;
 import cn.jinynet.sdk.amap.types.AmapBaseResponse;
 import cn.jinynet.sdk.amap.types.AmapRequest;
+import cn.jinynet.sdk.base.annotation.SdkLog;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -38,8 +39,9 @@ public class SearchPoi2Api extends AbstractApi {
      * @param req 请求参数
      * @return 搜索结果
      */
+    @SdkLog(description = "POI 关键字搜索接口")
     public TextSearchResponse textSearch(TextSearchRequest req) {
-        return http.get("/v5/place/text", req, TextSearchResponse.class);
+        return http.get(AmapApis.POI_SEARCH2, req, TextSearchResponse.class);
     }
 
     /**
@@ -48,8 +50,9 @@ public class SearchPoi2Api extends AbstractApi {
      * @param req 请求参数
      * @return 搜索结果
      */
+    @SdkLog(description = "POI 周边搜索接口")
     public AroundSearchResponse aroundSearch(AroundSearchRequest req) {
-        return http.get("/v5/place/around", req, AroundSearchResponse.class);
+        return http.get(AmapApis.POI_AROUND, req, AroundSearchResponse.class);
     }
 
     /**
@@ -58,8 +61,9 @@ public class SearchPoi2Api extends AbstractApi {
      * @param req 请求参数
      * @return 搜索结果
      */
+    @SdkLog(description = "POI 多边形搜索接口")
     public PolygonSearchResponse polygonSearch(PolygonSearchRequest req) {
-        return http.get("/v5/place/polygon", req, PolygonSearchResponse.class);
+        return http.get(AmapApis.POI_POLYGON, req, PolygonSearchResponse.class);
     }
 
     /**
@@ -68,8 +72,9 @@ public class SearchPoi2Api extends AbstractApi {
      * @param req 请求参数
      * @return 搜索结果
      */
+    @SdkLog(description = "POI ID 详情接口")
     public IdSearchResponse idSearch(IdSearchRequest req) {
-        return http.get("/v5/place/detail", req, IdSearchResponse.class);
+        return http.get(AmapApis.POI_DETAIL, req, IdSearchResponse.class);
     }
 
     // ==================== 关键字搜索 ====================
@@ -81,11 +86,6 @@ public class SearchPoi2Api extends AbstractApi {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class TextSearchRequest implements AmapRequest {
-        /**
-         * 高德 Key
-         */
-        private String key;
-
         /**
          * 地点关键字
          * <p>
@@ -157,7 +157,6 @@ public class SearchPoi2Api extends AbstractApi {
         @Override
         public Map<String, String> toParamMap() {
             Map<String, String> map = new java.util.HashMap<>();
-            map.put("key", key);
             map.put("keywords", keywords);
             map.put("types", types);
             map.put("region", region);
@@ -204,7 +203,6 @@ public class SearchPoi2Api extends AbstractApi {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class AroundSearchRequest implements AmapRequest {
-        private String key;
         private String location;
         private String keywords;
         private String types;
@@ -221,7 +219,6 @@ public class SearchPoi2Api extends AbstractApi {
         @Override
         public Map<String, String> toParamMap() {
             Map<String, String> map = new java.util.HashMap<>();
-            map.put("key", key);
             map.put("location", location);
             map.put("keywords", keywords);
             map.put("types", types);
@@ -263,7 +260,6 @@ public class SearchPoi2Api extends AbstractApi {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class PolygonSearchRequest implements AmapRequest {
-        private String key;
         private String polygon;
         private String keywords;
         private String types;
@@ -277,7 +273,6 @@ public class SearchPoi2Api extends AbstractApi {
         @Override
         public Map<String, String> toParamMap() {
             Map<String, String> map = new java.util.HashMap<>();
-            map.put("key", key);
             map.put("polygon", polygon);
             map.put("keywords", keywords);
             map.put("types", types);
@@ -314,7 +309,6 @@ public class SearchPoi2Api extends AbstractApi {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class IdSearchRequest implements AmapRequest {
-        private String key;
         private String id;
         private String showFields;
         private String sig;
@@ -324,7 +318,6 @@ public class SearchPoi2Api extends AbstractApi {
         @Override
         public Map<String, String> toParamMap() {
             Map<String, String> map = new java.util.HashMap<>();
-            map.put("key", key);
             map.put("id", id);
             map.put("show_fields", showFields);
             map.put("sig", sig);
