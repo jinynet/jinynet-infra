@@ -1,6 +1,8 @@
 package cn.jinynet.starter.jimmer.entity;
 
 import cn.jinynet.starter.jimmer.generator.SnowflakeIdGenerator;
+import org.babyfish.jimmer.jackson.JsonConverter;
+import org.babyfish.jimmer.jackson.LongToStringConverter;
 import org.babyfish.jimmer.sql.Column;
 import org.babyfish.jimmer.sql.GeneratedValue;
 import org.babyfish.jimmer.sql.Id;
@@ -24,5 +26,6 @@ public interface EntityId {
     @Column(name = "id")
     @Id
     @GeneratedValue(generatorType = SnowflakeIdGenerator.class)
+    @JsonConverter(LongToStringConverter.class)
     long id();
 }
