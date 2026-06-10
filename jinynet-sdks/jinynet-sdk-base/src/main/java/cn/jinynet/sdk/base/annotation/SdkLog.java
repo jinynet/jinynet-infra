@@ -12,7 +12,7 @@ import java.lang.annotation.Target;
  * <p>
  * 使用示例：
  * <pre>
- * &#64;SdkLog(name = "高德-地理编码", logResult = true)
+ * &#64;SdkLog(provider = "高德地图", description = "地理编码接口", url = "https://restapi.amap.com/v3/geocode/geo", sensitiveFields = {"key"})
  * public GeoResult geoCode(String address) { ... }
  * </pre>
  *
@@ -32,6 +32,21 @@ public @interface SdkLog {
      * 同 value，二选一即可
      */
     String name() default "";
+
+    /**
+     * 服务提供商（如 "高德地图"、"阿里云"）
+     */
+    String provider() default "";
+
+    /**
+     * 接口描述（如 "地理编码接口"）
+     */
+    String description() default "";
+
+    /**
+     * 接口 URL（可在运行时通过 {@link cn.jinynet.sdk.base.spi.SdkRequestContext} 动态覆盖）
+     */
+    String url() default "";
 
     /**
      * 是否记录入参（默认 true）

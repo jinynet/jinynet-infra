@@ -29,6 +29,21 @@ public class SdkLogRecord {
     private String name;
 
     /**
+     * 服务提供商（如 "高德地图"）
+     */
+    private String provider;
+
+    /**
+     * 接口描述（如 "地理编码接口"）
+     */
+    private String description;
+
+    /**
+     * 请求 URL（完整地址）
+     */
+    private String url;
+
+    /**
      * 目标类名（切面拦截到的目标类）
      */
     private String targetClass;
@@ -59,7 +74,7 @@ public class SdkLogRecord {
     private boolean success;
 
     /**
-     * 入参 JSON 字符串（logArgs=false 时为 null）
+     * 请求参数（已脱敏，logArgs=false 时为 null）
      */
     private String argsJson;
 
