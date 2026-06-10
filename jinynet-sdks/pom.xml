@@ -11,12 +11,13 @@
 
     <artifactId>jinynet-sdks</artifactId>
     <description>
-        针对第三方SDK的封装
+        针对第三方API封装的SDK
     </description>
 
     <packaging>pom</packaging>
     <modules>
         <module>jinynet-amap-sdk</module>
+        <module>jinynet-sdk-base</module>
     </modules>
 
     <properties>
