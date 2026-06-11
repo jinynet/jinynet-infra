@@ -2,6 +2,7 @@ package cn.jinynet.starter.rbac.handler;
 
 import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
+import cn.dev33.satoken.stp.parameter.SaLoginParameter;
 import cn.jinynet.starter.rbac.types.LoginRequest;
 import cn.jinynet.starter.rbac.types.SysUser;
 import cn.jinynet.starter.rbac.types.TokenUser;
@@ -85,7 +86,7 @@ public abstract class LoginHandler<T extends LoginRequest> {
      * @return 令牌用户（含 token）
      */
     @SuppressWarnings("unchecked")
-    public <U extends SysUser> TokenUser<U> login(T loginRequest) {
+    public <U extends SysUser> TokenUser<U> login(T loginRequest, SaLoginParameter loginParameter) {
         // 1. 前置处理
         beforeLogin(loginRequest);
 
@@ -99,7 +100,7 @@ public abstract class LoginHandler<T extends LoginRequest> {
         StpUtil.logout(sysUser.id());
 
         // 5. 执行登录
-        StpUtil.login(sysUser.id());
+        StpUtil.login(sysUser.id(), loginParameter);
 
         // 6. 获取 Token
         SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
