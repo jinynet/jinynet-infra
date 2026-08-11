@@ -18,6 +18,7 @@
     <modules>
         <module>jinynet-amap-sdk</module>
         <module>jinynet-sdk-base</module>
+        <module>jinynet-llm-sdk</module>
     </modules>
 
     <properties>

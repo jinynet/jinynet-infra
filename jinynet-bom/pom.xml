@@ -102,6 +102,11 @@
                 <artifactId>jinynet-amap-sdk</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>cn.jinynet</groupId>
+                <artifactId>jinynet-llm-sdk</artifactId>
+                <version>${project.version}</version>
+            </dependency>
 
             <!-- 配置文件 -->
             <dependency>

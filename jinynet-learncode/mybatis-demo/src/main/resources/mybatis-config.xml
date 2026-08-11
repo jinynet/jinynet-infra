@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <!-- 加载外部属性文件 -->
+    <properties resource="db.properties"/>
+
+    <settings>
+        <!-- 开启驼峰命名自动转换：数据库user_name → 实体userName -->
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+        <!-- 打印SQL日志，调试源码必备 -->
+        <setting name="logImpl" value="SLF4J"/>
+    </settings>
+
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="${driver}"/>
+                <property name="url" value="${url}"/>
+                <property name="username" value="${username}"/>
+                <property name="password" value="${password}"/>
+            </dataSource>
+        </environment>
+    </environments>
+    <mappers>
+<!--        <package name="cn.jinynet.learn"/>-->
+        <mapper resource="cn/jinynet/learn/BlogMapper.xml"/>
+    </mappers>
+
+</configuration>

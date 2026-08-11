@@ -13,7 +13,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
-import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.context.annotation.Configuration;
 
 import static cn.jinynet.starter.common.types.StarterConst.CONF_PREFIX;
 
@@ -26,24 +26,44 @@ public class CaptchaAutoConfiguration {
      * 配置默认的验证码缓存服务
      */
     @Bean
-    @ConditionalOnMissingBean({CaptchaCache.class, RedisTemplate.class})
+    @ConditionalOnMissingBean(CaptchaCache.class)
     public CaptchaCache caffeineCaptchaCache() {
         log.debug("使用Caffeine本地缓存作为验证码缓存");
         return new CaffeineCaptchaCache();
     }
 
     /**
-     * 当存在 Redis 时，使用 Redis 作为验证码缓存
+     * Redis 相关配置，仅当 RedisTemplate 类存在时生效
      */
-    @Bean
-    @ConditionalOnClass(RedisTemplate.class)
-    @ConditionalOnMissingBean(CaptchaCache.class)
-    public CaptchaCache redisCaptchaCache(RedisTemplate<String, Object> redisTemplate) {
-        log.debug("使用Redis作为验证码缓存");
-        @SuppressWarnings("unchecked")
-        RedisTemplate<String, CaptchaMetadata> metadataTemplate =
-                (RedisTemplate<String, CaptchaMetadata>) (RedisTemplate<?, ?>) redisTemplate;
-        return new RedisCaptchaCache(metadataTemplate);
+    @Configuration(proxyBeanMethods = false)
+    @ConditionalOnClass(name = "org.springframework.data.redis.core.RedisTemplate")
+    static class RedisCaptchaConfiguration {
+
+        /**
+         * 当存在 Redis 时，使用 Redis 作为验证码缓存
+         */
+        @Bean
+        @ConditionalOnBean(name = "redisTemplate")
+        @ConditionalOnMissingBean(CaptchaCache.class)
+        public CaptchaCache redisCaptchaCache(org.springframework.data.redis.core.RedisTemplate<String, Object> redisTemplate) {
+            log.debug("使用Redis作为验证码缓存");
+            @SuppressWarnings("unchecked")
+            org.springframework.data.redis.core.RedisTemplate<String, CaptchaMetadata> metadataTemplate =
+                    (org.springframework.data.redis.core.RedisTemplate<String, CaptchaMetadata>) (org.springframework.data.redis.core.RedisTemplate<?, ?>) redisTemplate;
+            return new RedisCaptchaCache(metadataTemplate);
+        }
+
+        /**
+         * 启动邮件验证码且配置了缓存时配置默认邮件验证码限流缓存
+         */
+        @Bean
+        @ConditionalOnBean(value = CaptchaCache.class, name = "redisCaptchaCache")
+        @ConditionalOnMissingBean(EmailCaptchaLimitCache.class)
+        @ConditionalOnBooleanProperty(prefix = CONF_PREFIX + ".email-captcha", value = "enable", matchIfMissing = true)
+        public EmailCaptchaLimitCache emailCaptchaLimitRedisCache(EmailCaptchaProperties properties, org.springframework.data.redis.core.RedisTemplate<String, EmailCaptchaLimitMetadata> redisTemplate) {
+            log.debug("默认的邮件验证码限流缓存{}", EmailCaptchaLimitRedisCache.class);
+            return new EmailCaptchaLimitRedisCache(properties, redisTemplate);
+        }
     }
 
 
@@ -82,18 +102,6 @@ public class CaptchaAutoConfiguration {
     public EmailCaptchaLimitCache emailCaptchaLimitCaffeineCache(EmailCaptchaProperties properties) {
         log.debug("使用Caffeine作为邮件验证码限流缓存");
         return new EmailCaptchaLimitCaffeineCache(properties);
-    }
-
-    /**
-     * 启动邮件验证码且配置了缓存时配置默认邮件验证码限流缓存
-     */
-    @Bean
-    @ConditionalOnBean(value = CaptchaCache.class, name = "redisCaptchaCache")
-    @ConditionalOnMissingBean(EmailCaptchaLimitCache.class)
-    @ConditionalOnBooleanProperty(prefix = CONF_PREFIX + ".email-captcha", value = "enable", matchIfMissing = true)
-    public EmailCaptchaLimitCache emailCaptchaLimitRedisCache(EmailCaptchaProperties properties, RedisTemplate<String, EmailCaptchaLimitMetadata> redisTemplate) {
-        log.debug("默认的邮件验证码限流缓存{}", EmailCaptchaLimitRedisCache.class);
-        return new EmailCaptchaLimitRedisCache(properties, redisTemplate);
     }
 
     /**

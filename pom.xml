@@ -18,6 +18,7 @@
         <module>jinynet-config-preset</module>
         <module>jinynet-examples</module>
         <module>jinynet-sdks</module>
+        <module>jinynet-learncode</module>
     </modules>
 
     <properties>

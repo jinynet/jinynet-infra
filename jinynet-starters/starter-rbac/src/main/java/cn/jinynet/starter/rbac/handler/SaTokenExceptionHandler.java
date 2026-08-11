@@ -41,7 +41,7 @@ public class SaTokenExceptionHandler {
     public Result<Void> handleNotLoginException(NotLoginException e) {
         log.warn("Token 失效或未登录：{}", e.getMessage());
         String message = switch (e.getType()) {
-            case NotLoginException.NOT_TOKEN -> "未携带 token";
+            case NotLoginException.NOT_TOKEN -> "未提供 token";
             case NotLoginException.INVALID_TOKEN -> "token 无效";
             case NotLoginException.TOKEN_TIMEOUT -> "token 已过期";
             case NotLoginException.BE_REPLACED -> "token 已被顶下线";

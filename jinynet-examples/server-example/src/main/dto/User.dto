@@ -21,6 +21,8 @@ input UserFromWithoutPassword {
     -updatedAt
 }
 specification UserSpecification {
-    like(username)
+    like/i(username)
     eq(email)
+    ge(createdAt)
+    le(createdAt)
 }

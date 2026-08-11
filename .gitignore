@@ -17,3 +17,6 @@ application-local.yml
 
 
 createdFiles.lst
+
+### sourcecode
+**/mybatis-3.6/

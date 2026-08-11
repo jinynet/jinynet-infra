@@ -40,6 +40,7 @@ public class UserController {
      */
     @GetMapping
     public Result<Page<UserView>> userlist(UserSpecification sc, PageRequest pageRequest) {
+        // 下面应在service层实现具体逻辑，这里为方便展示内容
         var table = UserTable.$;
         var orders = pageRequest.order() ?
                 Order.makeOrders(table, pageRequest.getOrderBy()) : Order.makeOrders(table, "createdAt desc");

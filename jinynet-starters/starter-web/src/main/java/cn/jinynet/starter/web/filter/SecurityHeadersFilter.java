@@ -41,11 +41,11 @@ public class SecurityHeadersFilter extends OncePerRequestFilter {
             return;
         }
 
-        setSecurityHeaders(response);
+        setSecurityHeaders(request, response);
         chain.doFilter(request, response);
     }
 
-    private void setSecurityHeaders(HttpServletResponse response) {
+    private void setSecurityHeaders(HttpServletRequest request, HttpServletResponse response) {
         SecurityHeadersProperties.CspConfig csp = properties.getCsp();
         SecurityHeadersProperties.HstsConfig hsts = properties.getHsts();
         SecurityHeadersProperties.OtherHeadersConfig other = properties.getOther();
@@ -58,7 +58,7 @@ public class SecurityHeadersFilter extends OncePerRequestFilter {
             response.setHeader(cspHeaderName, cspHeaderValue);
         }
 
-        if (hsts.isEnable() && isHttpsRequest(response)) {
+        if (hsts.isEnable() && isHttpsRequest(request)) {
             StringBuilder hstsValue = new StringBuilder();
             hstsValue.append("max-age=").append(hsts.getMaxAge());
             if (hsts.isIncludeSubDomains()) {
@@ -146,10 +146,11 @@ public class SecurityHeadersFilter extends OncePerRequestFilter {
         return sb.toString().trim();
     }
 
-    private boolean isHttpsRequest(HttpServletResponse response) {
+    private boolean isHttpsRequest(HttpServletRequest request) {
         String scheme = "https";
-        return scheme.equalsIgnoreCase(response.getHeader("X-Forwarded-Proto"))
-                || scheme.equalsIgnoreCase(response.getHeader("X-Forwarded-Scheme"))
-                || "https".equals(response.getHeader("X-Forwarded-Proto"));
+        return request.isSecure()
+                || scheme.equalsIgnoreCase(request.getScheme())
+                || scheme.equalsIgnoreCase(request.getHeader("X-Forwarded-Proto"))
+                || scheme.equalsIgnoreCase(request.getHeader("X-Forwarded-Scheme"));
     }
 }
